@@ -185,6 +185,14 @@ footer a:hover{color:var(--text)}
   #intro .i-kicker,#intro .i-name,#intro .i-tag,#intro .i-bar{animation:none;opacity:1;transform:none}
   
 }
+.wa-sheet{position:fixed;inset:0;z-index:200;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.66);padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.wa-sheet[data-open="1"]{display:flex}
+.wa-sheet__box{width:100%;max-width:460px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.wa-sheet__title{font-size:17px;font-weight:800;text-align:center;margin:0 0 6px;color:var(--text)}
+.wa-sheet__opt{display:block;text-align:center;text-decoration:none;padding:15px 16px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);color:var(--text);font-weight:700;font-size:15.5px;line-height:1.4}
+.wa-sheet__opt:active{transform:scale(.99)}
+.wa-sheet__opt--main{background:var(--wa);color:var(--wa-ink);border-color:transparent}
+.wa-sheet__close{background:transparent;border:0;color:var(--muted);font:inherit;font-size:14px;padding:10px 4px 2px;cursor:pointer;text-align:center;width:100%}
 </style>
 <noscript><style>#intro{display:none!important}</style></noscript>
 </head>
@@ -432,6 +440,34 @@ footer a:hover{color:var(--text)}
   </span>
 </a>
 
+
+<div class="wa-sheet" id="waSheet" role="dialog" aria-modal="true" aria-label="WhatsApp">
+  <div class="wa-sheet__box">
+    <p class="wa-sheet__title" data-en="What do you want to talk about?">تحب نتكلم في إيه؟</p>
+    <a class="wa-sheet__opt wa-sheet__opt--main" href="https://wa.me/201281338485?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%83%D9%88%D8%AA%D8%B4%20%D8%A3%D9%83%D8%B1%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D8%A3%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86%20%D9%83%D9%88%D8%AA%D8%B4%D9%8A%D9%86%D8%AC." target="_blank" rel="noopener" data-en="I want to start online coaching">عايز أبدأ أونلاين كوتشينج</a>
+    <a class="wa-sheet__opt" href="https://wa.me/201281338485?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%83%D9%88%D8%AA%D8%B4%20%D8%A3%D9%83%D8%B1%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%83%D8%AF%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener" data-en="I want the prices and packages">عايز أعرف تفاصيل الأسعار والباكدجات</a>
+    <a class="wa-sheet__opt" href="https://wa.me/201281338485?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%83%D9%88%D8%AA%D8%B4%20%D8%A3%D9%83%D8%B1%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D8%A3%D8%A8%D8%AF%D8%A3." target="_blank" rel="noopener" data-en="I have a question before I start">عندي سؤال قبل ما أبدأ</a>
+    <button class="wa-sheet__close" type="button" data-en="Cancel">إلغاء</button>
+  </div>
+</div>
+<script>
+(function(){
+  var sheet=document.getElementById('waSheet');
+  if(!sheet)return;
+  var links=[].slice.call(document.querySelectorAll('a[href^="https://wa.me/"]'));
+  links.forEach(function(a){
+    if(a.closest('#waSheet'))return;
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      sheet.setAttribute('data-open','1');
+    });
+  });
+  sheet.addEventListener('click',function(e){
+    if(e.target===sheet||e.target.closest('.wa-sheet__close')){sheet.removeAttribute('data-open');}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){sheet.removeAttribute('data-open');}});
+})();
+</script>
 <script>
 (function(){
   var btn=document.getElementById('langBtn');
